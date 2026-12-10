@@ -1,0 +1,26 @@
+football.settings:
+  type: config_object
+  label: 'Réglages Football'
+  mapping:
+    spreadsheet_id:
+      type: string
+      label: 'Identifiant du classeur Google Sheets'
+    export_base_url:
+      type: uri
+      label: "URL de base d'export du classeur"
+    seasons:
+      type: sequence
+      label: 'Saisons'
+      sequence:
+        type: mapping
+        label: 'Saison'
+        mapping:
+          gid:
+            type: integer
+            label: 'GID de l''onglet'
+          label:
+            type: string
+            label: 'Libellé de la saison'
+          current:
+            type: boolean
+            label: 'Saison courante'

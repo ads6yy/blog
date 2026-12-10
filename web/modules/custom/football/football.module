@@ -1,0 +1,37 @@
+<?php
+
+/**
+ * @file
+ * Hooks du module Football.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function football_theme(): array {
+  return [
+    'football_table' => [
+      'variables' => [
+        'seasons' => [],
+        'current_season' => NULL,
+        'matches' => [],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_cron().
+ *
+ * Synchronise les matchs à chaque run du cron, conformément au besoin.
+ */
+function football_cron(): void {
+  try {
+    \Drupal::service('football.sync')->run();
+  }
+  catch (\Throwable $e) {
+    \Drupal::logger('football')->error('Échec de la synchro des matchs : @msg', [
+      '@msg' => $e->getMessage(),
+    ]);
+  }
+}

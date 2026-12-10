@@ -1,0 +1,246 @@
+/**
+ * @file
+ * Styles du tableau des matchs de football.
+ */
+
+.football {
+  --fb-surface: #ffffff;
+  --fb-surface-alt: #f6f7f9;
+  --fb-border: #e6e8ec;
+  --fb-text: #1a2230;
+  --fb-muted: #6b7280;
+  --fb-accent: #2b6cb0;
+  --fb-accent-soft: #e8f0fa;
+  --fb-head-bg: #121a26;
+  --fb-head-fg: #f3f5f8;
+  --fb-radius: 12px;
+  --fb-good: #1a7f4b;
+  --fb-mid: #a6630a;
+  --fb-low: #b4232a;
+
+  margin: 2rem 0;
+  color: var(--fb-text);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+/* Sélecteur de saison. */
+.football__seasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.football__season {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--fb-border);
+  border-radius: 999px;
+  background: var(--fb-surface);
+  color: var(--fb-muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.football__season:hover {
+  border-color: var(--fb-accent);
+  color: var(--fb-accent);
+}
+
+.football__season.is-active {
+  background: var(--fb-accent);
+  border-color: var(--fb-accent);
+  color: #ffffff;
+}
+
+.football__count {
+  color: var(--fb-muted);
+  font-size: 0.85rem;
+  margin: 0 0 0.75rem;
+}
+
+/* Cadre du tableau : défile horizontalement si besoin. */
+.football__table-wrapper {
+  border: 1px solid var(--fb-border);
+  border-radius: var(--fb-radius);
+  overflow-x: auto;
+  background: var(--fb-surface);
+}
+
+/*
+ * Le thème force tous les tableaux en grille CSS
+ * (table { display: grid !important } ; thead/tbody/tr { display: contents }).
+ * On rétablit un vrai tableau pour cette vue uniquement, afin de garder
+ * un match par ligne et le défilement horizontal du conteneur.
+ */
+.football__table {
+  display: table !important;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.football__table thead {
+  display: table-header-group;
+}
+
+.football__table tbody {
+  display: table-row-group;
+}
+
+.football__table tr {
+  display: table-row;
+}
+
+.football__table th,
+.football__table td {
+  display: table-cell;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.football__table thead th {
+  background: var(--fb-head-bg);
+  color: var(--fb-head-fg);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+}
+
+/*
+ * Chaque en-tête suit l'alignement de sa colonne, pour que les libellés
+ * tombent au même endroit que les valeurs (équipes de part et d'autre du
+ * score, score et note centrés).
+ */
+.football__table thead th.fb-col-home {
+  text-align: right;
+}
+
+.football__table thead th.fb-col-away {
+  text-align: left;
+}
+
+.football__table thead th.fb-col-score,
+.football__table thead th.fb-col-rating {
+  text-align: center;
+}
+
+.football__table tbody td {
+  padding: 0.55rem 0.85rem;
+  border-top: 1px solid var(--fb-border);
+  vertical-align: top;
+}
+
+.football__table tbody tr:hover {
+  background: var(--fb-surface-alt);
+}
+
+/* Date. */
+.fb-col-date {
+  color: var(--fb-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+
+/* Compétition : tronquée si trop longue. */
+.fb-col-comp {
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fb-col-watched {
+  color: var(--fb-muted);
+  font-size: 0.85rem;
+}
+
+/* Équipes et score, chacun sur une seule ligne. */
+.fb-col-home {
+  text-align: right;
+}
+
+.fb-col-away {
+  text-align: left;
+}
+
+.fb-team--win {
+  font-weight: 700;
+  color: var(--fb-text);
+}
+
+.fb-team--lose {
+  color: var(--fb-muted);
+}
+
+.fb-col-score {
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--fb-text);
+}
+
+.fb-score__sep {
+  color: var(--fb-muted);
+  font-weight: 500;
+  padding: 0 0.15rem;
+}
+
+.fb-multiplex {
+  font-style: italic;
+  color: var(--fb-muted);
+  font-weight: 500;
+}
+
+/* Note. */
+.fb-col-rating {
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fb-rating--good {
+  color: var(--fb-good);
+}
+
+.fb-rating--mid {
+  color: var(--fb-mid);
+}
+
+.fb-rating--low {
+  color: var(--fb-low);
+}
+
+/* Homme du match. */
+.fb-col-motm {
+  font-weight: 600;
+}
+
+/* Remarques : texte complet, retour à la ligne (hauteurs variables). */
+.fb-col-notes {
+  width: 38rem;
+  min-width: 26rem;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  color: var(--fb-muted);
+  font-size: 0.88rem;
+}
+
+/* État vide. */
+.football__empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--fb-muted);
+  border: 1px dashed var(--fb-border);
+  border-radius: var(--fb-radius);
+}
+

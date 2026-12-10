@@ -1,0 +1,79 @@
+{#
+/**
+ * @file
+ * Tableau des matchs de football.
+ *
+ * Variables disponibles :
+ * - seasons : liste des saisons [{gid, label, current}].
+ * - current_season : libellé de la saison affichée.
+ * - matches : lignes de matchs de la saison.
+ */
+#}
+<div class="football">
+  {% if seasons %}
+    <nav class="football__seasons" aria-label="{{ 'Saisons'|t }}">
+      {% for season in seasons %}
+        <a href="{{ path('football.overview') }}?saison={{ season.label|url_encode }}"
+           class="football__season{{ season.label == current_season ? ' is-active' : '' }}">
+          {{ season.label }}
+        </a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  {% if matches %}
+    <p class="football__count">{{ matches|length }} {{ 'matchs'|t }}</p>
+    <div class="football__table-wrapper">
+      <table class="football__table">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Date'|t }}</th>
+            <th scope="col">{{ 'Compétition'|t }}</th>
+            <th scope="col">{{ 'Vu'|t }}</th>
+            <th scope="col" class="fb-col-home">{{ 'Domicile'|t }}</th>
+            <th scope="col" class="fb-col-score">{{ 'Score'|t }}</th>
+            <th scope="col" class="fb-col-away">{{ 'Visiteur'|t }}</th>
+            <th scope="col" class="fb-col-rating">{{ 'Note'|t }}</th>
+            <th scope="col">{{ 'Homme du match'|t }}</th>
+            <th scope="col">{{ 'Remarques'|t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for match in matches %}
+            {% set is_multiplex = match.home_team is empty and match.away_team is empty %}
+            {% set has_score = match.home_score is not null and match.away_score is not null %}
+            {% set home_win = has_score and match.home_score > match.away_score %}
+            {% set away_win = has_score and match.away_score > match.home_score %}
+            {% set rating_class = '' %}
+            {% if match.rating is not null %}
+              {% set rating_class = match.rating >= 15 ? 'fb-rating--good' : (match.rating >= 10 ? 'fb-rating--mid' : 'fb-rating--low') %}
+            {% endif %}
+            <tr>
+              <td class="fb-col-date" data-label="{{ 'Date'|t }}">{{ match.match_date ? match.match_date|date('d/m/Y') : '' }}</td>
+              <td class="fb-col-comp" data-label="{{ 'Compétition'|t }}" title="{{ match.competition }}">{{ match.competition }}</td>
+              <td class="fb-col-watched" data-label="{{ 'Vu'|t }}">{{ match.watched }}</td>
+              {% if is_multiplex %}
+                <td class="fb-multiplex" colspan="3" data-label="{{ 'Rencontre'|t }}">{{ 'Multiplex'|t }}</td>
+              {% else %}
+                <td class="fb-col-home{{ home_win ? ' fb-team--win' : (away_win ? ' fb-team--lose' : '') }}" data-label="{{ 'Domicile'|t }}">{{ match.home_team }}</td>
+                <td class="fb-col-score" data-label="{{ 'Score'|t }}">
+                  {%- if has_score -%}
+                    {{ match.home_score }}<span class="fb-score__sep">-</span>{{ match.away_score }}
+                  {%- else -%}
+                    <span class="fb-score__sep">vs</span>
+                  {%- endif -%}
+                </td>
+                <td class="fb-col-away{{ away_win ? ' fb-team--win' : (home_win ? ' fb-team--lose' : '') }}" data-label="{{ 'Visiteur'|t }}">{{ match.away_team }}</td>
+              {% endif %}
+              <td class="fb-col-rating {{ rating_class }}" data-label="{{ 'Note'|t }}">{% if match.rating is not null %}{{ match.rating }}/20{% endif %}</td>
+              <td class="fb-col-motm" data-label="{{ 'Homme du match'|t }}">{{ match.motm }}</td>
+              <td class="fb-col-notes" data-label="{{ 'Remarques'|t }}" title="{{ match.notes }}">{{ match.notes }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="football__empty">{{ 'Aucun match pour cette saison pour le moment.'|t }}</p>
+  {% endif %}
+</div>

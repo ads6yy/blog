@@ -1,0 +1,21 @@
+_core:
+  default_config_hash: Y0IFwhCuCXolIyGRl9UgnQZLk9UimaCu2FoVBw5PSTU
+spreadsheet_id: 1CzfZihet9w6LdatpZcy9X5C8CFoSDfS4KG06KOgdv9I
+export_base_url: 'https://docs.google.com/spreadsheets/d'
+seasons:
+  -
+    gid: 1736977414
+    label: 2026-2027
+    current: true
+  -
+    gid: 1436055741
+    label: 2025-2026
+    current: false
+  -
+    gid: 2055004240
+    label: 2024-2025
+    current: false
+  -
+    gid: 0
+    label: 2023-2024
+    current: false

@@ -1,0 +1,5 @@
+football.settings:
+  title: 'Football'
+  description: 'Réglages de la synchro des matchs de football.'
+  parent: system.admin_config_services
+  route_name: football.settings

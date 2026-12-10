@@ -1,0 +1,110 @@
+<?php
+
+/**
+ * @file
+ * Install et schéma pour le module Football.
+ */
+
+/**
+ * Implements hook_schema().
+ */
+function football_schema(): array {
+  $schema['football_match'] = [
+    'description' => 'Matchs de football importés depuis le classeur Google Sheets.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'description' => 'Identifiant primaire local.',
+      ],
+      'gid' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'description' => 'Identifiant de l\'onglet source dans le classeur.',
+      ],
+      'row_index' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'description' => 'Position de la ligne dans l\'onglet (base 0), clé de synchro.',
+      ],
+      'season' => [
+        'type' => 'varchar',
+        'length' => 64,
+        'not null' => TRUE,
+        'default' => '',
+        'description' => 'Libellé de la saison.',
+      ],
+      'match_date' => [
+        'type' => 'varchar',
+        'length' => 10,
+        'not null' => FALSE,
+        'description' => 'Date du match au format ISO (Y-m-d).',
+      ],
+      'competition' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'default' => '',
+        'description' => 'Compétition.',
+      ],
+      'watched' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'default' => '',
+        'description' => 'Mode de visionnage (colonne « Vu »).',
+      ],
+      'home_team' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+        'description' => 'Équipe à domicile (nul pour un multiplex).',
+      ],
+      'away_team' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+        'description' => 'Équipe visiteuse (nul pour un multiplex).',
+      ],
+      'home_score' => [
+        'type' => 'int',
+        'not null' => FALSE,
+        'description' => 'Score de l\'équipe à domicile.',
+      ],
+      'away_score' => [
+        'type' => 'int',
+        'not null' => FALSE,
+        'description' => 'Score de l\'équipe visiteuse.',
+      ],
+      'rating' => [
+        'type' => 'int',
+        'size' => 'small',
+        'not null' => FALSE,
+        'description' => 'Note du match sur 20.',
+      ],
+      'motm' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => FALSE,
+        'description' => 'Homme du match (colonne « HDM »).',
+      ],
+      'notes' => [
+        'type' => 'text',
+        'size' => 'big',
+        'not null' => FALSE,
+        'description' => 'Remarques et résumé du match.',
+      ],
+    ],
+    'primary key' => ['id'],
+    'unique keys' => [
+      'gid_row' => ['gid', 'row_index'],
+    ],
+    'indexes' => [
+      'season' => ['season'],
+      'match_date' => ['match_date'],
+    ],
+  ];
+
+  return $schema;
+}

@@ -1,0 +1,6 @@
+name: Football
+type: module
+description: "Synchronise et affiche les matchs de football suivis depuis un classeur Google Sheets public."
+package: Perso
+core_version_requirement: ^10 || ^11
+configure: football.settings

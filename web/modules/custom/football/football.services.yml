@@ -1,0 +1,19 @@
+services:
+  football.sheet_client:
+    class: Drupal\football\SheetClient
+    arguments:
+      - '@http_client'
+      - '@config.factory'
+  football.sync:
+    class: Drupal\football\MatchSync
+    arguments:
+      - '@football.sheet_client'
+      - '@database'
+      - '@config.factory'
+      - '@logger.factory'
+      - '@cache_tags.invalidator'
+  football.repository:
+    class: Drupal\football\MatchRepository
+    arguments:
+      - '@database'
+      - '@config.factory'

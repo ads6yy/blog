@@ -1,0 +1,15 @@
+football.overview:
+  path: '/football'
+  defaults:
+    _controller: 'Drupal\football\Controller\FootballController::overview'
+    _title: 'Matchs de football'
+  requirements:
+    _permission: 'access content'
+
+football.settings:
+  path: '/admin/config/football/settings'
+  defaults:
+    _form: 'Drupal\football\Form\SettingsForm'
+    _title: 'Réglages Football'
+  requirements:
+    _permission: 'administer site configuration'
